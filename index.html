@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Do you miss me? hehe 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #fff;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    #bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .bh { position: absolute; opacity: 0.07; animation: bFloat linear infinite; }
+    @keyframes bFloat {
+      0%   { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+      8%   { opacity: 0.07; }
+      92%  { opacity: 0.07; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    #app {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 440px;
+      padding: clamp(1.2rem, 5vw, 2.5rem) clamp(1rem, 5vw, 1.5rem) clamp(1.5rem, 6vw, 3rem);
+      text-align: center;
+    }
+
+    #s1 { display: flex; flex-direction: column; align-items: center; gap: clamp(.8rem, 3vw, 1.3rem); }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.4rem, 6.5vw, 2.7rem);
+      color: #ff7aa2;
+      line-height: 1.35;
+    }
+
+    .pill {
+      font-size: clamp(.7rem, 2.5vw, .85rem);
+      font-weight: 800;
+      color: #ffa8c0;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .cat-frame {
+      width: clamp(120px, 38vw, 170px);
+      height: clamp(120px, 38vw, 170px);
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid #ffc2d4;
+      outline: 8px solid #fff0f5;
+      animation: bob 2.2s ease-in-out infinite;
+      background: #fff0f5;
+      flex-shrink: 0;
+    }
+    @keyframes bob {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-9px); }
+    }
+    .cat-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .btn-row {
+      display: flex; gap: clamp(.6rem, 2.5vw, 1rem);
+      flex-wrap: wrap; justify-content: center; align-items: center;
+      width: 100%; margin-top: .2rem;
+    }
+
+    .btn-yes {
+      background: #3dbf7e; color: #fff;
+      border: none; border-radius: 999px;
+      font-family: 'Nunito', sans-serif; font-weight: 900;
+      font-size: clamp(.9rem, 3.5vw, 1.1rem);
+      padding: clamp(.7rem, 2.5vw, .9rem) clamp(1.4rem, 5vw, 2.2rem);
+      cursor: pointer;
+      box-shadow: 0 6px 20px #3dbf7e44;
+      animation: yGlow 2s ease-in-out infinite;
+      transition: transform .15s;
+    }
+    @keyframes yGlow {
+      0%,100% { box-shadow: 0 6px 20px #3dbf7e44; }
+      50%      { box-shadow: 0 8px 32px #3dbf7e77, 0 0 0 6px #3dbf7e18; }
+    }
+    .btn-yes:hover  { transform: scale(1.06); }
+    .btn-yes:active { transform: scale(.96); }
+
+    .btn-no {
+      background: #ff6b91; color: #fff;
+      border: none; border-radius: 999px;
+      font-family: 'Nunito', sans-serif; font-weight: 900;
+      font-size: clamp(.8rem, 3vw, .95rem);
+      padding: clamp(.6rem, 2vw, .75rem) clamp(1rem, 4vw, 1.6rem);
+      cursor: pointer; box-shadow: 0 4px 14px #ff6b9144;
+      transition: transform .12s;
+    }
+    .btn-no:hover  { transform: scale(1.04); }
+    .btn-no:active { transform: scale(.96); }
+    .btn-no.moving { position: fixed; z-index: 999; transition: none !important; }
+    .btn-no.tiny   { font-size: .45rem !important; padding: .35rem .7rem !important; }
+
+    .deco { font-size: clamp(1rem, 4vw, 1.5rem); letter-spacing: .4rem; opacity: .45; }
+
+    #s2 { display: none; flex-direction: column; align-items: center; gap: clamp(.8rem, 3vw, 1.3rem); }
+    #s2.show { display: flex; animation: popIn .6s cubic-bezier(.34,1.56,.64,1) both; }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(.65); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .yes-h {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.3rem, 5.5vw, 2.3rem);
+      color: #ff7aa2; line-height: 1.4;
+    }
+    .yes-sub {
+      font-size: clamp(.85rem, 3vw, 1.15rem);
+      font-weight: 900; color: #e0507a; letter-spacing: .04em;
+    }
+
+    .cat-frame-big {
+      width: clamp(140px, 44vw, 200px);
+      height: clamp(140px, 44vw, 200px);
+      border-radius: 50%; overflow: hidden;
+      border: 5px solid #ffc2d4;
+      outline: 10px solid #fff0f5;
+      animation: bob 1.8s ease-in-out infinite, rainbowBorder 3s linear infinite;
+      background: #fff0f5;
+      flex-shrink: 0;
+    }
+    @keyframes rainbowBorder {
+      0%   { border-color: #ffb3c6; }
+      33%  { border-color: #ffd6a5; }
+      66%  { border-color: #a8d8ea; }
+      100% { border-color: #ffb3c6; }
+    }
+    .cat-frame-big img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+
+    .act-row { display: flex; gap: clamp(.6rem, 2.5vw, .9rem); justify-content: center; flex-wrap: wrap; }
+
+    .btn-share {
+      background: #ff7aa2; color: #fff;
+      border: none; border-radius: 999px;
+      font-family: 'Nunito', sans-serif; font-weight: 900;
+      font-size: clamp(.85rem, 3vw, 1rem);
+      padding: clamp(.7rem, 2.5vw, .85rem) clamp(1.3rem, 4.5vw, 1.9rem);
+      cursor: pointer;
+      box-shadow: 0 6px 20px #ff7aa244; transition: transform .15s;
+    }
+    .btn-share:hover { transform: scale(1.06); }
+
+    .btn-restart {
+      background: #fff; color: #ff7aa2;
+      border: 2.5px solid #ffc2d4; border-radius: 999px;
+      font-family: 'Nunito', sans-serif; font-weight: 900;
+      font-size: clamp(.85rem, 3vw, 1rem);
+      padding: clamp(.68rem, 2.5vw, .83rem) clamp(1.3rem, 4.5vw, 1.9rem);
+      cursor: pointer;
+      transition: transform .15s, background .15s;
+    }
+    .btn-restart:hover { background: #fff0f5; transform: scale(1.04); }
+
+    #cf { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+    .cp { position: absolute; animation: cfFall linear forwards; }
+    @keyframes cfFall {
+      0%   { opacity: 1; transform: translateY(-20px) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(110vh) rotate(720deg); }
+    }
+
+    .fh { position: fixed; animation: fFloat ease-in forwards; pointer-events: none; z-index: 40; }
+    @keyframes fFloat {
+      0%   { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-85vh) scale(.3); opacity: 0; }
+    }
+
+    @media (max-height: 680px) {
+      #s1, #s2 { gap: .6rem; }
+      .deco { display: none; }
+      #app { padding-top: 1rem; padding-bottom: 1rem; }
+    }
+
+    @media (max-width: 320px) {
+      h1 { font-size: 1.25rem; }
+      .cat-frame { width: 110px; height: 110px; }
+      .cat-frame-big { width: 120px; height: 120px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="bg"></div>
+<div id="cf"></div>
+
+<div id="app">
+
+  <section id="s1">
+    <p class="deco">💕 💗 💕 💗 💕</p>
+    <h1>Do you miss me baby? hehe ❤️</h1>
+
+    <div class="cat-frame" id="catWrap1">
+      <img src="https://i.pinimg.com/originals/c6/c3/06/c6c306b9147ba1661bb73ffaf99bdf6b.gif" alt="cute cat" />
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-yes" id="btnYes" onclick="handleYes()">Yes ❤️</button>
+      <button class="btn-no"  id="btnNo"  onclick="handleNo()">No 😢</button>
+    </div>
+
+    <p class="deco">💗 💕 💗 💕 💗</p>
+  </section>
+
+  <section id="s2">
+    <p class="deco">💖 💕 💗 💕 💖</p>
+    <p class="yes-h">I KNEW IT!! 🥹❤️</p>
+    <p class="yes-sub">i miss you too baby, so much!!</p>
+
+    <div class="cat-frame-big" id="catWrap2">
+      <img src="https://media.tenor.com/9Nr32cJWZ8oAAAAM/catto.gif" alt="cute cat" />
+    </div>
+
+    <p class="pill" style="color:#e0507a;font-size:clamp(.75rem,2.5vw,.95rem);">completo na akong adlaw hehe 🥰</p>
+
+    <div class="act-row">
+      <button class="btn-share"   onclick="handleShare()">Share ❤️</button>
+      <button class="btn-restart" onclick="location.reload()">Restart 🔄</button>
+    </div>
+
+    <p class="deco">💗 💕 💖 💕 💗</p>
+  </section>
+
+</div>
+
+<script>
+  const bg = document.getElementById('bg');
+  const hx = ['💕','💗','💖','❤️','🌸','✨','🩷'];
+  for (let i = 0; i < 20; i++) {
+    const s = document.createElement('span');
+    s.className = 'bh';
+    s.textContent = hx[i % hx.length];
+    s.style.cssText = 'left:'+Math.random()*100+'vw;font-size:'+(0.7+Math.random()*1.3)+'rem;animation-duration:'+(13+Math.random()*18)+'s;animation-delay:'+(Math.random()*22)+'s';
+    bg.appendChild(s);
+  }
+
+  const btnYes = document.getElementById('btnYes');
+  const btnNo  = document.getElementById('btnNo');
+  const noLabels = [
+    'Sure nani? 🤔',
+    'As in? 😶',
+    'Tarunga sag huna2 bb! 👀',
+    'Karil Ayoc huhu 🥺',
+    'awts gege 😔',
+    'g ra ambak ko una ulo rn 😢',
+    'sakita nimo baby oy 😭'
+  ];
+  let clicks=0, ySize=1.1, yPx=2.2, yPy=0.9, mover=null;
+
+  function handleNo() {
+    clicks++;
+    ySize+=ySize*.20; yPx+=yPx*.12; yPy+=yPy*.12;
+    btnYes.style.fontSize = ySize+'rem';
+    btnYes.style.padding  = yPy+'rem '+yPx+'rem';
+    if (clicks<=7) btnNo.textContent = noLabels[clicks-1];
+    if (clicks===8) {
+      btnNo.textContent = 'Di pwedi og mo di! 😝';
+      btnNo.classList.add('moving');
+      moveIt(); mover=setInterval(moveIt,650);
+    }
+    if (clicks===9) { btnNo.classList.add('tiny'); btnNo.textContent='👇'; }
+    if (clicks>=10) {
+      if(mover) clearInterval(mover);
+      btnNo.style.opacity='0'; btnNo.style.pointerEvents='none';
+    }
+  }
+
+  function moveIt() {
+    const m=70;
+    btnNo.style.left=(m+Math.random()*(window.innerWidth -m*2))+'px';
+    btnNo.style.top =(m+Math.random()*(window.innerHeight-m*2))+'px';
+  }
+
+  function handleYes() {
+    if(mover) clearInterval(mover);
+    document.getElementById('s1').style.display='none';
+    document.getElementById('s2').classList.add('show');
+    confetti(); heartShower();
+  }
+
+  const cols=['#ff85a1','#ffd6e7','#ffc300','#a0d4ff','#b5ead7','#ff6b6b','#c9b1ff','#f9c74f'];
+  function confetti() {
+    const w=document.getElementById('cf'); w.innerHTML='';
+    for(let i=0;i<130;i++){
+      const p=document.createElement('div'); p.className='cp';
+      const sz=6+Math.random()*10;
+      p.style.cssText='left:'+Math.random()*100+'vw;width:'+sz+'px;height:'+sz+'px;background:'+cols[0|Math.random()*cols.length]+';border-radius:'+(Math.random()>.5?'50%':'3px')+';animation-duration:'+(2+Math.random()*3)+'s;animation-delay:'+(Math.random()*2)+'s';
+      w.appendChild(p);
+    }
+    setTimeout(()=>w.innerHTML='',7000);
+  }
+
+  const fe=['❤️','💕','💖','💗','🌸','✨','💝','🩷'];
+  function heartShower() {
+    for(let i=0;i<28;i++) setTimeout(spawnHeart,i*100);
+    setInterval(spawnHeart,550);
+  }
+  function spawnHeart() {
+    const h=document.createElement('span'); h.className='fh';
+    h.textContent=fe[0|Math.random()*fe.length];
+    h.style.cssText='left:'+(5+Math.random()*90)+'vw;bottom:0;font-size:'+(0.9+Math.random()*1.5)+'rem;animation-duration:'+(2.5+Math.random()*3)+'s';
+    document.body.appendChild(h); setTimeout(()=>h.remove(),6000);
+  }
+
+  function handleShare() {
+    const txt='💕 I said YES to "Do you miss me baby? hehe ❤️"\nomg i miss them so much 🥹';
+    if(navigator.share){navigator.share({title:'Do you miss me?',text:txt}).catch(()=>cp(txt));}else{cp(txt);}
+  }
+  function cp(t){navigator.clipboard.writeText(t).then(()=>alert('Copied! Share the love 💕')).catch(()=>alert(t));}
+</script>
+</body>
+</html>
